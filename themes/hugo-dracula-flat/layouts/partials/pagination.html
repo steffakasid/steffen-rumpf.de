@@ -1,0 +1,2 @@
+{{- if .HasPrev -}}<a href="{{ .Prev.URL }}" class="pagination-prev">← {{ i18n "newerPosts" | default "Neuere" }}</a>{{- end -}}
+{{- if .HasNext -}}<a href="{{ .Next.URL }}" class="pagination-next">{{ i18n "olderPosts" | default "Ältere" }} →</a>{{- end -}}

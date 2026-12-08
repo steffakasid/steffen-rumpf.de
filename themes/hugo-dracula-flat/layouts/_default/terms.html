@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<ul class="term-list">
+  {{ range .Data.Pages }}
+  <li class="term-list-item">
+    <a href="{{ .RelPermalink }}" class="term-list-title">{{ .LinkTitle }}</a>
+    <span class="term-count">({{ .Page.Paginator.Total }})</span>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

@@ -1,0 +1,48 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'de-de'
+title = 'Dracula Flat Demo'
+theme = 'hugo-dracula-flat'
+
+[params]
+  author = 'Demo Autor'
+  description = 'Ein Hugo-Theme im Dracula Flat Look'
+  colorScheme = 'dark'
+  customSCSS = []
+  customCSS = []
+
+[[params.social]]
+  name = 'Github'
+  icon = 'fa fa-2x fa-github'
+  url = 'https://github.com/steffakasid/'
+
+[[params.social]]
+  name = 'RSS'
+  icon = 'fa fa-2x fa-rss'
+  url = 'index.xml'
+  rel = 'alternate'
+  type = 'application/rss+xml'
+
+[languages.de]
+  languageName = 'Deutsch'
+  weight = 1
+
+[[languages.de.menu.main]]
+  name = 'Startseite'
+  weight = 1
+  url = '/'
+
+[[languages.de.menu.main]]
+  name = 'Beiträge'
+  weight = 2
+  url = 'posts/'
+
+[[languages.de.menu.main]]
+  name = 'Projekte'
+  weight = 3
+  url = 'projects/'
+
+[taxonomies]
+  category = 'categories'
+  series = 'series'
+  tag = 'tags'
+  author = 'authors'

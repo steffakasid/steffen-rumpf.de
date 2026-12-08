@@ -1,0 +1,16 @@
+name = "hugo-dracula-flat"
+license = "MIT"
+licenselink = "https://github.com/steffakasid/steffen-rumpf.de/blob/main/themes/hugo-dracula-flat/LICENSE"
+description = "Ein minimales Hugo-Theme im Dracula Flat Look mit dunklen Farben und flachem Design."
+homepage = "https://github.com/steffakasid/steffen-rumpf.de"
+tags = ["blog", "personal", "dracula", "dark", "flat"]
+features = ["sass", "i18n", "taxonomies", "social-icons", "code-highlighting"]
+min_version = "0.110.0"
+
+[author]
+  name = "Steffen Rumpf-Freese"
+  homepage = "https://steffen-rumpf.de"
+
+[module]
+  [[module.imports]]
+    path = "github.com/gohugoio/hugo"

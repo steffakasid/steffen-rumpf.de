@@ -1,7 +1,7 @@
 baseURL = 'http://steffen-rumpf.de/'
 languageCode = 'de-de'
 title = 'steffakasid - the one and only'
-theme = 'hugo-coder'
+theme = 'hugo-dracula-flat'
 
 [pagination]
     pagerSize = 20
@@ -80,20 +80,40 @@ url = "https://steffen-rumpf.de/index.xml"
 rel = "alternate"
 type = "application/rss+xml"
 
+[languages.de]
+  languageName = "Deutsch"
+  weight = 1
+
+[[languages.de.menu.main]]
+  name = "Startseite"
+  weight = 1
+  url = "/"
+
+[[languages.de.menu.main]]
+  name = "Projekte"
+  weight = 3
+  url = "/#projects"
+
+[[languages.de.menu.main]]
+  name = "Impressum"
+  weight = 5
+  url = "/#impressum"
+
 [languages.en]
-languageName = ":uk:"
+  languageName = ":uk:"
+  weight = 2
 
 [[languages.en.menu.main]]
-name = "Blog"
-weight = 2
-url = "posts/"
+  name = "Top"
+  weight = 1
+  url = "/"
 
 [[languages.en.menu.main]]
-name = "Projects"
-weight = 3
-url = "projects/"
+  name = "Projects"
+  weight = 3
+  url = "/#projects"
 
 [[languages.en.menu.main]]
-name = "Impressum"
-weight = 5
-url = "impressum/"
+  name = "Imprint"
+  weight = 5
+  url = "/#impressum"

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}"{{ if .Site.Params.rtl }} dir="rtl"{{ end }}>
+{{ partial "head.html" . }}
+<body class="colorscheme-{{ .Site.Params.colorScheme | default "dark" }} {{ with .Site.Params.customCSS }}custom-css{{ end }} {{ with .Site.Params.customSCSS }}custom-scss{{ end }}">
+  {{ partial "header.html" . }}
+  <main id="main">
+    <div class="container">
+      {{ block "main" . }}
+      {{ end }}
+    </div>
+  </main>
+  {{ partial "footer.html" . }}
+{{ $spa := resources.Get "js/spa.js" | fingerprint }}
+<script src="{{ $spa.RelPermalink }}" integrity="{{ $spa.Data.Integrity }}"></script>
+</body>
+</html>

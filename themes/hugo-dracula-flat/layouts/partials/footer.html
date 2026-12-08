@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      {{ with .Site.Params.author }}© {{ now.Year }} {{ . }}{{ end }}
+      {{ with .Site.Params.license }}<span class="footer-sep">·</span><span class="footer-license">{{ . | safeHTML }}</span>{{ end }}
+    </div>
+    <div class="footer-social">
+      {{ partial "social.html" . }}
+    </div>
+    <div class="footer-powered">
+      <a href="https://gohugo.io/">{{ i18n "poweredBy" }}</a>
+    </div>
+  </div>
+</footer>

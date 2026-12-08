@@ -1,0 +1,22 @@
+{{- $currentPage := . -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ .Site.Home.RelPermalink }}" class="site-title">{{ .Site.Title }}</a>
+    <nav class="site-nav">
+      {{- $menus := .Site.Menus.main -}}
+      {{- if $menus -}}
+      <ul class="nav-list">
+        {{- range $menus -}}
+        <li class="nav-item{{ if $currentPage.IsMenuCurrent "main" . }} active{{ end }}">
+          <a href="{{ .URL }}">{{ .Name }}</a>
+        </li>
+        {{- end -}}
+      </ul>
+      {{- else -}}
+      {{- range .Site.Menus.main -}}
+      <a href="{{ .URL }}" class="nav-link{{ if $currentPage.IsMenuCurrent "main" . }} active{{ end }}">{{ .Name }}</a>
+      {{- end -}}
+      {{- end -}}
+    </nav>
+  </div>
+</header>
