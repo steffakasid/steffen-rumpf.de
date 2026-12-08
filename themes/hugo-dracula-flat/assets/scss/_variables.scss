@@ -1,0 +1,53 @@
+// Dracula Farbpalette
+$dracula-bg: #282a36;
+$dracula-bg-light: #44475a;
+$dracula-fg: #f8f8f2;
+$dracula-comment: #6272a4;
+$dracula-cyan: #8be9fd;
+$dracula-green: #50fa7b;
+$dracula-orange: #ffb86c;
+$dracula-pink: #ff79c6;
+$dracula-purple: #bd93f9;
+$dracula-red: #ff5555;
+$dracula-yellow: #f1fa8c;
+$dracula-border: #44475a;
+
+// Light Mode Gegenstücke (abgeleitet)
+$light-bg: #f8f8f2;
+$light-fg: #282a36;
+$light-border: #e0e0e0;
+
+// CSS Variablen Map
+$dracula-vars: (
+  "--bg": $dracula-bg,
+  "--fg": $dracula-fg,
+  "--muted": $dracula-comment,
+  "--border": $dracula-border,
+  "--accent": $dracula-cyan,
+  "--accent-hover": lighten($dracula-cyan, 10%),
+  "--success": $dracula-green,
+  "--warning": $dracula-yellow,
+  "--error": $dracula-red,
+  "--info": $dracula-purple,
+  "--link": $dracula-pink,
+  "--code-bg": $dracula-bg-light,
+  "--code-fg": $dracula-fg,
+  "--selection": $dracula-selection,
+);
+
+$light-vars: (
+  "--bg": $light-bg,
+  "--fg": $light-fg,
+  "--muted": #666666,
+  "--border": $light-border,
+  "--accent": #007acc,
+  "--accent-hover": #005a9e,
+  "--success": #28a745,
+  "--warning": #ffc107,
+  "--error": #dc3545,
+  "--info": #17a2b8,
+  "--link": #d63384,
+  "--code-bg": #f4f4f4,
+  "--code-fg": #282a36,
+  "--selection": #c4c4c4,
+);

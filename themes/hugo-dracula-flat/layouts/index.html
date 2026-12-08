@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}
+<section id="blog" class="home-section">
+  <ul class="post-list" id="post-list">
+    {{ range $paginator.Pages }}
+    <li class="post-list-item">
+      <a href="{{ .RelPermalink }}" class="post-list-title">{{ .Title }}</a>
+      <div class="post-list-meta">
+        {{ partial "post-meta.html" . }}
+        {{ if .Params.summary }}<span class="post-list-summary">{{ .Params.summary }}</span>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+  <div id="infinite-sentinel" class="infinite-sentinel">
+    {{ if $paginator.HasNext }}<a class="next-page" href="{{ $paginator.Next.URL }}"></a>{{ end }}
+  </div>
+</section>
+
+<section id="projects" class="home-section">
+  {{ with .Site.GetPage "/projects" }}{{ .Content }}{{ end }}
+</section>
+
+<section id="impressum" class="home-section">
+  {{ with .Site.GetPage "/impressum" }}{{ .Content }}{{ end }}
+</section>
+{{ end }}

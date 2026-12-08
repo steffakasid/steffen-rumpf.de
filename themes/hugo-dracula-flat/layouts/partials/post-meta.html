@@ -1,0 +1,3 @@
+{{ if not .Date.IsZero }}<span class="meta-date">{{ .Date.Format (.Site.Params.dateFormat | default "2. Januar 2006") }}</span>{{ end }}
+{{ with .Params.author }}{{ end }}
+{{ with .Params.readingTime }}<span class="meta-sep">·</span><span class="meta-reading">{{ i18n "readTime" }} {{ . }} {{ i18n "minRead" }}</span>{{ end }}

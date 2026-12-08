@@ -1,0 +1,6 @@
+{{ $scheme := .Site.Params.colorScheme | default "dark" }}
+{{ if eq $scheme "auto" }}
+  {{ if (partial "color-scheme.html" .) }}dark{{ else }}light{{ end }}
+{{ else }}
+  {{ $scheme }}
+{{ end }}
