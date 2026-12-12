@@ -4,15 +4,13 @@ date: 2022-04-26T09:55:11+02:00
 draft: false
 ---
 
-== Switch microk8s to k3s
-
 I recently switched my HP Proliant Microserver from mircok8s to k3s. 
 
-=== Why did I do it
+== Why did I do it
 
 First of all I'm always interested into new stuff and somehow I found k3s mentioned on twitter and it sounded quite interesting. Second the performance of microk8s on my server was not that good e.g. sometimes when trying to access logs I got timeouts. So when I read about k3s and that it is designed to even run on Raspberries etc. that sounded like a good choice.
 
-=== How did I do it
+== How did I do it
 
 At the beginnging I just followed the instructions on link:https://dev.to/niveditacoder/steps-for-installing-k3s-on-ubuntu-2576[]. It's basically the standard way which is also mentioned on link:https://rancher.com/docs/k3s/latest/en/installation/install-options/[]. It just shows in addition how to be able to connect to the new cluster.
 

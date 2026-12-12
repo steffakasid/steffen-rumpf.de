@@ -4,22 +4,20 @@ date: 2019-11-25T08:47:11+01:00
 draft: false
 ---
 
-== MacBook running with Ubuntu 18.04.3 LTS
-
 Last weekend I spend some time to install Ubuntu 18.04.3 LTS on my Mid 2019 MacBook Pro. Unfortunately I already tested it with a USB live version and found out that everything seemed to work except wirless lan. So I just added a few more investigations to find out if it would be possible to get it working. What did I do:
 . I checked in `about this mac` which wlan Module is used and searched via google if there is a driver.
 . I found out that there is a driver and just tried it via USB live version of Ubuntu what directly worked.
 
 Here are my main sources I used to set everything up:
 
-=== Wireless Lan Driver
+== Wireless Lan Driver
 
 . link:https://wireless.wiki.kernel.org/en/users/drivers/b43[]
 . link:https://help.ubuntu.com/community/WifiDocs/Driver/bcm43xx[]
 . link:https://askubuntu.com/questions/55868/installing-broadcom-wireless-drivers[]
 . link:https://packages.ubuntu.com/bionic/bcmwl-kernel-source[]
 
-=== Keyboard Layout
+== Keyboard Layout
 
 . link:https://askubuntu.com/questions/235533/how-to-set-keyboard-layout-for-a-macbook-pro[]
 . https://askubuntu.com/questions/131900/how-do-i-switch-the-command-key-and-control-key-on-a-macbook-pro[]

@@ -4,8 +4,6 @@ date: 2025-06-18T17:55:11+02:00
 draft: false
 ---
 
-==  How to upgrade k3s with existing config file
-
 A few years ago I switched from microk8s to k3s on my server. I described the setup process here: link:https://steffen-rumpf.de/2022/04/switch-microk8s-to-k3s/[Switch from microk8s to k3s]. Since then I had to upgrade k3s a few times and I always do not rember how I did it last time. So I thought it might be a good idea to write down the steps I did to upgrade k3s with an existing config file.
 
 The upgrade process generally is documented in link:https://docs.k3s.io/upgrades[Upgrading k3s]. Unfortunately I think this doesn't cover the case when you have an existing configuration file very well. 
@@ -49,4 +47,3 @@ copy /etc/rancher/k3s/k3s.yaml config
 chmod 700 config
 {{< / highlight >}}
 ----
-

@@ -6,8 +6,6 @@ draft: false
 
 :imagesdir: /posts/images
 
-== Got Android 2.3.7 on my X10 mini
-
 Hey finally I got Android 2.3.7 working on my Sony Ericsson X10 mini. Which is currently not official supportet and I guess it will never be supported by Sony Ericsson. So I used a custom rom build by CyanogenMod (http://www.cyanogenmod.com). It was not such easy because there was no 1:1 howto and I had to search multiple howto's (programs and kernels as well) for each step. In the meantime I fleshed with a wrong kernel what leads to system freeze during bootup and was much trouble to flash it back, because it didn't let me into flash mode. So this post is also not a all in one howto but it lists all needed steps with corresponding links to the howto's for the details and hopefully it will help others to got it working easier then for me.
 
 So which steps are required to get Android 2.3.7 working. Basicly this are the following steps:
@@ -38,13 +36,13 @@ News about the mod can be found at the cyanogenmod page so visit there to be upd
 
 Happy flashing ;)
 
-=== Homescreen:
+== Homescreen:
 
 image::2011/11/screenshot-1320063084393.png[Homescreen unlocked, 225, 300, align="left", float="left"]
 
 image::2011/11/screenshot-1320063071085.png[Homescreen locked, 225, 300, align="right"]
 
-=== System Information after update:
+== System Information after update:
 
 image::2011/11/screenshot-1320000423804.png[screenshot-1320000423804, 225, 300, align="left", float="left"]
 
