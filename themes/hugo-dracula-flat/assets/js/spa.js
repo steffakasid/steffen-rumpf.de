@@ -38,9 +38,14 @@
   if (!mainEl) return;
 
   // ---------- SPA-Navigation ----------
+  // Use DOMParser (not a regex) so this keeps working with minified HTML,
+  // where attributes may be rendered unquoted, e.g. <main id=main>.
   function swapMain(html) {
-    var m = html.match(/<main[^>]*id="main"[^>]*>([\s\S]*?)<\/main>/i);
-    if (m) mainEl.innerHTML = m[1];
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var m = doc.querySelector('main#main') || doc.querySelector('main');
+    if (!m) return null;
+    mainEl.innerHTML = m.innerHTML;
+    return doc.title || '';
   }
 
   function navigate(fullUrl, push) {
@@ -51,10 +56,10 @@
     fetch(fullUrl || location.pathname)
       .then(function (r) { return r.text(); })
       .then(function (html) {
-        swapMain(html);
+        var title = swapMain(html);
+        if (title === null) { endBar(); location.href = fullUrl + hash; return; }
         if (push !== false) history.pushState({ path: fullUrl }, '', fullUrl + hash);
-        var t = html.match(/<title>([\s\S]*?)<\/title>/i);
-        if (t) document.title = t[1];
+        if (title) document.title = title;
         if (hash) { scrollToHash(hash); } else { window.scrollTo(0, 0); }
         endBar();
         maybeLoadMore();
