@@ -1,7 +1,7 @@
 # steffen-rumpf.de
 
 [<img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" height="20px"/>](http://creativecommons.org/licenses/by-sa/4.0/)
-[![Deploy Now](https://github.com/steffakasid/steffen-rumpf.de/actions/workflows/deploy-now.yaml/badge.svg)](https://github.com/steffakasid/steffen-rumpf.de/actions/workflows/deploy-now.yaml)
+[![Deploy Now: Orchestration](https://github.com/steffakasid/steffen-rumpf.de/actions/workflows/steffen-rumpf.de-orchestration.yaml/badge.svg)](https://github.com/steffakasid/steffen-rumpf.de/actions/workflows/steffen-rumpf.de-orchestration.yaml)
 
 ## Introduction
 
