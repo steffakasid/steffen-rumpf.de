@@ -4,8 +4,6 @@ date: 2010-11-04T08:47:11+01:00
 draft: false
 ---
 
-== Create multiline textbox with scrollbar in JavaFX
-
 Currently I just played around with JavaFx. For the program I had build I had to use a multiline textbox with scrollbar. After some work here is the result:
 
 [source,java,linenums]

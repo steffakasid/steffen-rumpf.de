@@ -4,8 +4,6 @@ date: 2010-08-18T08:47:11+01:00
 draft: false
 ---
 
-== Install busybox on Android
-
 Da die meisten anderen Tutorials unvollständig waren, hab ich mir mal die Mühe gemacht, die vollständige Anleitung zu veröffentlichen.
 
 . Get busybox (fertig kompiliert für Android) http://files.spacefish.biz/busybox

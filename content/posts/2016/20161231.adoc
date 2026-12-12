@@ -6,8 +6,6 @@ draft: false
 
 :imagesdir: /posts/images
 
-== Curves Presets for Lightroom
-
 Today I created a few curves presets to be used in lightroom: 
 link:misc/2016/12/Curves.zip[Curves.zip^]
 

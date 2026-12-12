@@ -3,10 +3,6 @@
 
 === Active
 
-=== link:https://github.com/steffakasid/amiclean[amiclean]
-
-Small tool to cleanup older AMIs which are not used on AWS.
-
 ==== link:https://github.com/steffakasid/aspect-ratio-filter.lrplugin"[aspect-ratio-filter.lrplugin]
 
 This project is a Lightroom Plugin written in Lua. It can be used to add aspect rations (e.g. 4:3, 3:4 etc.) to all fotos in the library. This is useful as Lightroom itself doesn't publish those values in a readable form. And it can be useful to filter images for project like calendars etc.
@@ -15,49 +11,41 @@ This project is a Lightroom Plugin written in Lua. It can be used to add aspect 
 
 As I like to have the same keyboard layout on all machines. I created a keyboard layout for Windows to be able to use the MacLayout there. It uses link:https://www.autohotkey.com/[autohotkey] to be able to manipulate all keys. Also the basic mac layout already were applied within my Logitech multi-device k850 Keyboard.
 
-==== link:https://github.com/steffakasid/clinar[clinar]
+==== link:https://github.com/steffakasid/awsclean[awsclean]
 
-A simple tool to delete stale GitLab runners. Written in Golang. Can be installed via `brew`.
-
-==== link:https://github.com/steffakasid/ChromeTheme[ChromeTheme]
-
-My custom Chrome theme.
+Small tool to cleanup older AMIs which are not used on AWS. It collects the AMIs used by your EC2 instances, filters out the ones still in use and deletes the remaining AMIs that are older than a configurable duration. Written in Golang.
 
 ==== link:https://github.com/steffakasid/co2-ampel[co2-ampel]
 
 My CO2 trafficlight born during the Covid pandemic. It uses a tiny d1-mini board, CO2 sensor, ring light and OLED display.
 
-==== link:https://github.com/steffakasid/covid[covid]
-
-Another tool created during the Covid pandemic. It can download the raw RKI data for Germany and print it in a sumarized form as table.
-
 ==== link:https://github.com/steffakasid/dof[dof]
 
 A little tool manage ma DOt Files via a GIT bare repo. Basically it just wraps the GIT commands to do so.
 
-==== link:https://github.com/steffakasid/go-rest-api[go-rest-api]
+==== link:https://github.com/steffakasid/eslog[eslog]
 
-When this project was born we used JS express to implement APIs at work. So I wanted to see if all feature we would need would be implementable with go. Somehow in a similar fassion.
+A lightweight, structured logger for Go projects. It wraps `slog` and adds the helpers I was missing (like `Printf`-style functions and a `Fatal` function known from the standard `log` package) without any dependencies.
 
-==== link:https://github.com/steffakasid/go-unittest[go-unittest]
+==== link:https://github.com/steffakasid/govital[govital]
 
-This project just shows a few examples how to structure unittests in golang.
+A command-line tool that scans all dependencies of a given Go project and checks whether those dependencies are actively maintained and whether the versions in use are up to date.
 
-==== link:https://github.com/steffakasid/jotty[jotty]
+==== link:https://github.com/steffakasid/helmfile-dependency-checker[helmfile-dependency-checker]
 
-I as searching for a small tool to parse and print a JWT token. Colleagues are using a Javascript/NPM tool but I don't like it. So here is my own. As JWTs are basically just base64 encoded strings. It just decodes the parts and print them out.
+A standalone CLI tool that verifies Helm chart dependencies declared in helmfiles are up to date and actively maintained - no Helm or helmfile binaries required. It can generate reports in JSON, Markdown or HTML.
 
-==== link:https://github.com/steffakasid/kusto-me[kusto-me]
+==== link:https://github.com/steffakasid/kubectl-co[kubectl-co]
 
-kusto-me stands for kustomize me. It can be used to initalize a link:https://kustomize.io/[kustomize] projekt e.g. if you already hae a lot of k8s resources you don't want to maniually add to your kustomize.yaml. Written in Golang. Can be installed via brew.
-
-==== link:https://github.com/steffakasid/lc[lc]
-
-I was searching for a tool to receive log data from AWS CloudWatch logs. As the golang AWS SDK is so simple. I just wrote my own tool which perfectly fits my needs.
+A small tool to make managing multiple kubeconfig files easy, so switching between clusters stays as short as possible.
 
 ==== link:https://github.com/steffakasid/my-dot-files[my-dot-files]
 
 Just my personal dot files as I use them on my private machine.
+
+==== link:https://github.com/steffakasid/ps-cc-four-in-one[ps-cc-four-in-one]
+
+I wanted to print 100rds of mini pictures. As I didn't find any manufactured I created this JavaScript Photoshop plugin which can arrange 100rds of pictures into multiple new pictures which take 4 pictures which can then be printed at a large scale and cut out later.
 
 ==== link:https://github.com/steffakasid/steffen-rumpf.de[steffen-rumpf.de]
 
@@ -67,24 +55,20 @@ This is just the source of this webpage. Created using link:https://gohugo.io/[h
 
 A little tool which can be used to retreive the state of all GitLab project GitLab-CI instances trivy scanner job results. The tool just checks the last run on the default branch to identify if there was a trivy scan, if was successful and if it found somethings. Also it prints out if the project has a .trivyignore file and prints out ignored CVE's. We use this in our daily work to Scan about 100 GitLab project and keep track of trivy findings. Can be installed via brew.
 
-==== link:https://github.com/steffakasid/ps-cc-four-in-one[ps-cc-four-in-one]
+==== link:https://github.com/steffakasid/wiper[wiper]
 
-I wanted to print 100rds of mini pictures. As I didn't find any manufactured I created this JavaScript Photoshop plugin which can arrange 100rds of pictures into multiple new pictures which take 4 pictures which can then be printed at a large scale and cut out later.
-
-==== link:https://github.com/steffakasid/ts-rest-api[ts-rest-api]
-
-Same intention as for the go-rest-api project. Just with typescript. In fact until now we're shifting all our previously plan JavaScript express APIs to Typescript. Even if I personally would prefer Golang.
+Wiper is a tool to delete unwanted files from directories (e.g. `*.orig` files in VS Code).
 
 === Archived
 
-==== link:https://github.com/steffakasid/asciidoc-blog-maven-plugin[asciidoc-blog-maven-plugin]
+==== link:https://github.com/steffakasid/clinar[clinar]
 
-This was previously used to generate this side. Basically I build the previous side with the maven-site-plugin. But this plugin wasn't able to render asciidoc. Therefore I created this plugin.
+A simple tool to delete stale GitLab runners. Written in Golang. Can be installed via `brew`.
 
-==== link:https://github.com/steffakasid/grd[grd]
+==== link:https://github.com/steffakasid/go-rest-api[go-rest-api]
 
-grd - GitLab rename default branches. Written in Golang.
+When this project was born we used JS express to implement APIs at work. So I wanted to see if all feature we would need would be implementable with go. Somehow in a similar fassion.
 
-==== link:https://github.com/steffakasid/ymlate[ymlate]
+==== link:https://github.com/steffakasid/go-unittest[go-unittest]
 
-This was a learner project and I was searching for tool to extend and render yaml in a helm like way. Later I found link:https://gomplate.ca/[gomplate] for this job which does a really nice job even if it is more complex to use. So I decided to archive this project. Written in Golang.
+This project just shows a few examples how to structure unittests in golang.

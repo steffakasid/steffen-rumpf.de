@@ -4,8 +4,6 @@ date: 2017-03-13T08:47:11+01:00
 draft: false
 ---
 
-== [Unsolved] Trying to create a akka-http server consuming multi-part messages
-
 Posted on {site}
 
 I'm currently working on a akka-http server which should consume multi-part messages and send back on of those parts to the client. Currently I struggle a bit with the framework itself and especially lambdas as they're pretty new to me. Here is my current code:

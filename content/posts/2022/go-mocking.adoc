@@ -4,8 +4,6 @@ date: 2022-04-04T21:47:11+02:00
 draft: false
 ---
 
-== Mocking and test data generation
-
 For mocking I like to use link:https://github.com/vektra/mockery[mockery] with link:https://pkg.go.dev/github.com/stretchr/testify/mock[testify/mock]. Generally the syntax is quite clear:
 
 .Example

@@ -6,8 +6,6 @@ draft: false
 
 :imagesdir: /posts/images
 
-== What the fuck is an Enterprise Service Bus (ESB)
-
 Today we've thought about an ESB. We started by decomposing the whole term of Enterprise Service Bus:
 
 Enterprise – What is an enterprise? So in my opinion an enterprise is a organisation, which creates output or an service or something like that.

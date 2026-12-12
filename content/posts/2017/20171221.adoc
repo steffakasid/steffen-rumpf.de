@@ -4,8 +4,6 @@ date: 2017-12-21T08:47:11+01:00
 draft: false
 ---
 
-== How-to create your own Certificate Authority (or the better way to get working snake oil certificates for internal use).
-
 
 As I have a local owncloud installation I was searching how to create certificates which work well in Iron, Thunderbird and the owncloud client. Therefore basically I used: the how to which I found on link:https://niklas-rother.de/artikel/die-eigene-certificate-authority-ca/[].
 

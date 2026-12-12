@@ -1,0 +1,72 @@
+---
+title: "Moving my self-hosted server from an HP mini PC to a Raspberry Pi 5 (with AI)"
+date: 2026-12-12T10:00:00+01:00
+draft: false
+tags: ["nextcloud", "k3s", "raspberry-pi", "homelab", "ai"]
+---
+
+For years my self-hosted stack — Ubuntu, k3s, Flux, Nextcloud, MariaDB, Envoy
+Gateway, nginx and a Home Assistant instance — ran on a small HP form factor PC
+(x86_64). It worked, but it was aging and drew a lot more power than I wanted to
+keep paying for. So I moved the whole thing to a Raspberry Pi 5 (arm64).
+
+The interesting part was not the hardware, it was the process: I planned and
+executed the migration together with an AI coding agent (opencode). Instead of a
+pile of panicked commands on cutover night, I let it read my infrastructure repo
+and turn the migration into a phase-by-phase runbook with copy-pasteable steps
+and a verification checklist.
+
+== The AI workflow
+
+The agent read the Flux/k3s repository, found the real data paths, the actual k3s
+config, the secrets and the image list, and wrote one Markdown file per phase.
+Each command block is labelled with where it actually runs — `[Mac]`,
+`[Mac -> Pi]`, `[Pi]` or `[HP]` — with the Mac as the single control plane: every
+`kubectl`/`flux` command runs from the Mac against the Pi cluster. Between phases
+there was always a human checkpoint.
+
+== The phases, in short
+
+* *Phase 0 — pre-flight on the still-running HP:* inventory the data, take a
+  consistent MariaDB dump, export the SOPS GPG key, record the real k3s config
+  and audit every container image for `linux/arm64`.
+* *Phase 1 — Ubuntu 26.04 LTS (arm64) on the Pi's SD card.* The HP's `amd64`
+  root simply does not boot on the Pi, so the OS is re-provisioned; only the
+  data is migrated.
+* *Phase 1.5 — outbound-only Postfix plus the anacron/rsnapshot backup jobs.*
+* *Phase 2 — install k3s on the Pi.*
+* *Phase 3 — restore the SOPS GPG key, create the `sops-gpg` secret and
+  bootstrap Flux.* Apps and manifests come back automatically from Git.
+* *Phase 4 — restore Nextcloud and MariaDB data from the rsnapshot snapshots.*
+* *Phase 5 — cutover:* point DNS at the Pi, let the certs re-issue, smoke-test.
+* *Phase 6 — move the boot root from the SD card to a SATA SSD on a Radxa Penta
+  HAT,* keeping the SD card in place as a rollback clone.
+
+== Things that would have bitten me
+
+* The *SOPS GPG key* is the single worst thing to lose — without it Flux can
+  never decrypt any secret and the cluster never comes up. Export it first.
+* `rsnapshot` copies the MariaDB data directory live, which is not consistent;
+  take a logical `mariadb-dump` as the reliable database restore path.
+* Check every image for an `linux/arm64` variant before you start
+  (`docker manifest inspect`). In my case all of them had one.
+* When you repoint `root=`, address partitions by `PARTUUID`, never by
+  `/dev/sdX`.
+
+== Was the AI actually useful?
+
+Very — but as a co-pilot, not an autopilot. It was excellent at the boring,
+error-prone parts: ordering the phases, not forgetting the SOPS key or the DB
+dump, generating the arm64 audit and writing the final verification checklist. I
+still verified every destructive command, kept rollbacks in place (the SD card
+stayed as a clone) and ran the `[Pi]`-only steps at the console.
+
+The real win was psychological: a project I had postponed for months became a
+calm, ordered checklist instead of a risky weekend gamble.
+
+== Result
+
+Nextcloud and MariaDB are back up on the Pi, Flux reconciles everything from Git,
+Home Assistant is running, the data is restored, and the Pi now boots from the
+SATA SSD with the SD card still available as a fallback. Lower power draw, and —
+best of all — the whole migration is documented phase by phase for next time.

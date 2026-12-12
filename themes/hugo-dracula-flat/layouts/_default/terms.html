@@ -4,7 +4,7 @@
   {{ range .Data.Pages }}
   <li class="term-list-item">
     <a href="{{ .RelPermalink }}" class="term-list-title">{{ .LinkTitle }}</a>
-    <span class="term-count">({{ .Page.Paginator.Total }})</span>
+    <span class="term-count">({{ len .Pages }})</span>
   </li>
   {{ end }}
 </ul>
